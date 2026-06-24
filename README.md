@@ -105,3 +105,10 @@ infra/
   carpeta es su destino.
 - **Secretos**: solo el catálogo (nombres + dónde viven). Los valores viven en `.env`
   (gitignored), variables de usuario de Windows, y Railway/GitHub Environments.
+
+## Flujo de ramas (gobernanza)
+
+`feature/* → development → main` (misma convención que `lynere`). PRs **contra `development`**;
+`development` integra y se promociona a `main` (release). **Merge a `main` = aprobación humana**
+(gobernanza L4). El plan free de la org no permite branch protection en repos privados, así que la
+regla se aplica **por convención**, no por enforcement de GitHub. La CI corre en `main` y `development`.
