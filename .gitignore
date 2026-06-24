@@ -1,0 +1,15 @@
+# Secretos — NUNCA commitear
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Railway CLI
+.railway/

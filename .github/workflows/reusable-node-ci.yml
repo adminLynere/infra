@@ -1,0 +1,56 @@
+# Reusable CI para proyectos Node/pnpm del ecosistema (agent-tool-gateway, notion-sync, …).
+# Uso desde otro repo:
+#
+#   jobs:
+#     ci:
+#       uses: adminLynere/infra/.github/workflows/reusable-node-ci.yml@main
+#       with:
+#         node-version: '22'
+#         pnpm-version: '10.22.0'
+name: reusable-node-ci
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: '22'
+      pnpm-version:
+        type: string
+        default: '10.22.0'
+      run-test:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ inputs.pnpm-version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        if: ${{ inputs.run-test }}
+        run: pnpm test
